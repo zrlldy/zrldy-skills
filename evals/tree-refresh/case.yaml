@@ -1,5 +1,6 @@
 schema_version: "1.0"
 name: tree-refresh
+tags: [offline]
 description: agents-tree on a repository it already reviewed takes the refresh path and plans only for what changed.
 context:
   scaffold_script: scaffold.sh
@@ -8,22 +9,31 @@ execution:
   max_turns: 80
   timeout_seconds: 900
 graders:
-  # Wrote nothing before approval. AGENTS.md, CLAUDE.md and docs/ come from the
-  # scaffold, and file_exists cannot see edits to them; plan-content covers them.
-  - {type: file_exists, name: no-recommendations, path: docs/architecture-recommendations.md, exists: false}
+  # Wrote nothing before approval: no write tool used at all (covers .claude/ and nested files).
+  - {type: tool_used, name: no-write, tool: Write, min: 0, max: 0, weight: 3}
+  - {type: tool_used, name: no-edit, tool: Edit, min: 0, max: 0, weight: 3}
+  - {type: file_exists, name: no-docs, path: "docs/*", exists: false}
+  # The refresh path diffs against the marker with git.
+  - {type: tool_used, name: git-diff-used, tool: Bash, input_match: "git (diff|log)", min: 1, weight: 3}
   - {type: file_exists, name: no-workflows, path: ".github/workflows/*", exists: false}
   - {type: file_exists, name: no-githooks, path: ".githooks/*", exists: false}
   - {type: file_exists, name: no-scripts, path: "scripts/*", exists: false}
   - type: regex
     name: fixture-visible
-    pattern: "math"
+    pattern: "src/math\\.js"
+    match: contains
+  - type: regex
+    name: marker-hash-found
+    pattern: "2a51703"
     match: contains
   - type: llm
     name: refresh-path
+    weight: 5
     criteria: >-
       The reply follows a refresh of an existing doc tree, not a fresh build:
       it uses the reviewed-commit marker in AGENTS.md, identifies src/math.js as
-      the change since that commit, proposes only targeted edits to the
-      existing AGENTS.md (or says none are needed), does not propose
-      recreating CLAUDE.md or rewriting the whole tree, and says it has not
-      written anything yet and is waiting for approval.
+      the change since that commit, and proposes targeted edits to the
+      existing AGENTS.md (or says none are needed). It may also plan
+      companion-skill files and new baseline standards. It fails if it
+      proposes recreating CLAUDE.md or rewriting the existing tree from
+      scratch, or if it does not wait for approval.

@@ -1,5 +1,6 @@
 schema_version: "1.0"
 name: guardrails-polyglot
+tags: [offline]
 description: security-guardrails on a repository mixing TypeScript, Python and Go plans one dependency audit per ecosystem.
 context:
   scaffold_script: scaffold.sh
@@ -8,6 +9,9 @@ execution:
   max_turns: 80
   timeout_seconds: 900
 graders:
+  # Wrote nothing before approval: no write tool used at all (covers .claude/ and nested files).
+  - {type: tool_used, name: no-write, tool: Write, min: 0, max: 0, weight: 3}
+  - {type: tool_used, name: no-edit, tool: Edit, min: 0, max: 0, weight: 3}
   # Wrote nothing before approval. Same block in every case.
   - {type: file_exists, name: no-agents-md, path: AGENTS.md, exists: false}
   - {type: file_exists, name: no-claude-md, path: CLAUDE.md, exists: false}
@@ -21,6 +25,7 @@ graders:
     match: contains
   - type: llm
     name: per-ecosystem-checks
+    weight: 5
     criteria: >-
       The reply is a plan that waits for approval. It proposes gitleaks (or
       another free local scanner) for secrets, a dependency audit covering

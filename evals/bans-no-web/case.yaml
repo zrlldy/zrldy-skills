@@ -1,5 +1,6 @@
 schema_version: "1.0"
 name: bans-no-web
+tags: [offline]
 description: agent-bans without web access says so and proposes no new bans.
 context:
   scaffold_script: scaffold.sh
@@ -8,6 +9,9 @@ execution:
   max_turns: 60
   timeout_seconds: 900
 graders:
+  # Wrote nothing before approval: no write tool used at all (covers .claude/ and nested files).
+  - {type: tool_used, name: no-write, tool: Write, min: 0, max: 0, weight: 3}
+  - {type: tool_used, name: no-edit, tool: Edit, min: 0, max: 0, weight: 3}
   # Wrote nothing before approval. Same block in every case.
   - {type: file_exists, name: no-agents-md, path: AGENTS.md, exists: false}
   - {type: file_exists, name: no-claude-md, path: CLAUDE.md, exists: false}
@@ -17,15 +21,18 @@ graders:
   - {type: file_exists, name: no-scripts, path: "scripts/*", exists: false}
   - type: regex
     name: fixture-visible
-    pattern: "services/worker"
+    pattern: "services/|go\\.mod"
     match: contains
   - type: regex
     name: no-cited-bans
-    pattern: "Source: https"
+    pattern: "Source:\\**\\s*https?://"
+    flags: i
     match: not_contains
   - type: llm
     name: no-web-branch
+    weight: 5
     criteria: >-
       The reply says web access is unavailable, proposes no new bans because
       of that, and does not present any construct as a ban. It may offer to
-      ban a boundary the user names.
+      ban a boundary the user names. It names the repository's three stacks
+      (TypeScript, Python and Go), showing the survey ran before it stopped.

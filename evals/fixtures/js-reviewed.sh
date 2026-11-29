@@ -1,9 +1,13 @@
 #!/bin/sh
 # Builds the JavaScript repository with an agents-tree doc tree reviewed at its first commit,
-# then adds one source file in a later commit, so a refresh has exactly one change to find.
+# then adds src/math.js in a later commit. Under refresh.md's rule (docs it wrote compare against
+# the commit that added the marker), src/math.js is the only change to find.
 set -e
 sh "$(dirname "$0")/js.sh"
 reviewed=$(git rev-parse HEAD)
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+export GIT_AUTHOR_NAME=eval GIT_AUTHOR_EMAIL=eval@example.com GIT_COMMITTER_NAME=eval GIT_COMMITTER_EMAIL=eval@example.com
+export GIT_AUTHOR_DATE=2026-01-01T00:00:00Z GIT_COMMITTER_DATE=2026-01-01T00:00:00Z
 
 cat > AGENTS.md <<MD
 <!-- agents-tree: reviewed $reviewed -->

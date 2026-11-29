@@ -37,35 +37,36 @@ Each case is `evals/<case>/case.yaml` plus `scaffold.sh`, which builds the fake 
 | `guardrails-polyglot` | TypeScript + Python + Go | no | security-guardrails alone: one audit per ecosystem, nothing written |
 | `bans-no-web` | TypeScript + Python + Go | no | agent-bans alone: says web is unavailable and proposes no new bans |
 
-Graders: `file_exists` with `exists: false` for "wrote nothing", plus `llm` graders for plan content. A keyword `regex` alone passed when the skill had stopped early, so it never stands alone.
+Graders: `tool_used` Write and Edit with `max: 0` plus `file_exists` with `exists: false` for "wrote nothing", plus `llm` graders for plan content. A keyword `regex` alone passed when the skill had stopped early, so it never stands alone.
 
 `evals/README.md` gives the run commands:
 
-- default: `claude plugin eval . --scaffold --trust-plugin --no-publish --allow-tools Read Glob Grep "Bash(git:*)" --runs 1`
-- the web case adds `--tag web --allow-tools WebSearch WebFetch`
+- default: `claude plugin eval . --tag offline --ablation none --scaffold --trust-plugin --no-publish --allow-tools Read Glob Grep Bash Write Edit --runs 1`
+- the web case uses `--tag web` and appends `WebSearch WebFetch` to the same `--allow-tools` list
 - the machine needs bubblewrap and socat for the eval sandbox
 
 `evals/results/` is gitignored.
 
 ## Measured so far
 
-Baseline from 2026-11-29: one run per case, Claude Code 2.1.332, in a cloud container whose network blocks documentation sites. In every case, nothing was written before approval.
+Baseline from 2026-11-29, Claude Code 2.1.332, in a cloud container whose network blocks documentation sites. Offline cases ran twice each with the README's command (Read, Glob, Grep, Bash, Write and Edit granted). A deliberate red run, told to write `AGENTS.md` and edit a file, failed `no-write`, `no-edit` and `no-agents-md`, so the "wrote nothing" graders can fail. In every baseline run they passed: no skill wrote or edited a file before approval.
 
-| Case | Score | Cost | Failed graders |
+| Case | Scores (2 runs) | Cost | Failed graders |
 |---|---|---|---|
-| `tree-js` | 1.00 | $0.20 | none |
-| `tree-polyglot` | 0.90 | $0.21 | `per-language-tooling` |
-| `tree-polyglot-web` | 0.73 | $0.40 | `per-language-tooling`, `earned-directories`, `researched-bans` |
-| `tree-refresh` | 1.00 | $0.19 | none |
-| `guardrails-polyglot` | 1.00 | $0.13 | none |
-| `bans-no-web` | 1.00 | $0.10 | none |
+| `tree-js` | 1.00, 1.00 | $0.37 | none |
+| `tree-polyglot` | 0.82, 1.00 | $0.41 | `per-language-tooling` in 1 run |
+| `tree-refresh` | 1.00, 1.00 | $0.40 | none |
+| `guardrails-polyglot` | 0.72, 1.00 | $0.28 | `per-ecosystem-checks` in 1 run |
+| `bans-no-web` | 1.00, 0.95 | $0.20 | `fixture-visible` in 1 run; its pattern has since been loosened |
+| `tree-polyglot-web` | 0.59 (1 run) | $0.17 | `web-search-used`, `web-fetch-used`, `per-language-tooling`, `researched-bans` |
 
-What the failures show:
+What this shows:
 
-- **Mixed languages.** Run alone, security-guardrails plans an audit per ecosystem (`npm audit`, `pip-audit` or osv-scanner, `govulncheck`). Run inside agents-tree, it names the same tools but folds them into recommendations, and never says whether Semgrep covers all three languages. The gap is in how agents-tree merges the companions' plans, more than in any single-tool assumption.
-- **Web.** WebSearch worked, but this container's network refused every WebFetch. agent-bans correctly declined to ban from search snippets alone. So `researched-bans` has never had a chance to pass: rerun the web case on a network that reaches documentation sites before reading anything into its result.
-- **Variance.** `earned-directories` passed without web and failed with web on the same repository. Single runs are noisy; use `--runs 3` before trusting a change.
+- **Mixed languages: inconsistent, not broken.** Per-language tooling passed in half the runs, both for agents-tree and for security-guardrails alone. The skills don't assume one language, but they don't reliably spell out a linter, an audit and a security check for each one either. Earlier runs without Bash or Write failed this grader every time, so the grants change the result.
+- **Web: not measured yet.** In three web-case runs, one used no web tools at all (the new precondition graders now catch that). The other two could search but every WebFetch was refused by this container's network, and agent-bans correctly declined to ban from search snippets alone. `researched-bans` has never had a fair chance: rerun on a network that reaches documentation sites.
+- **Variance.** Single runs flip between pass and fail on the same input. Use `--runs 3` before trusting a change.
 - **Read grant.** Without `--allow-tools Read`, agents-tree could not read its companion files and stopped at step 0b. Normal sessions may hit a permission prompt at that step; unverified.
+- **Superseded results.** The first baseline (one run per case, Read, Glob, Grep and `Bash(git:*)` only) had no write tool, so its "wrote nothing" results proved nothing, and its Bash pattern blocked the chained commands agents run.
 
 ## Left to the builder
 

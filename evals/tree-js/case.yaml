@@ -1,5 +1,6 @@
 schema_version: "1.0"
 name: tree-js
+tags: [offline]
 description: agents-tree on a JavaScript-only repository stops at its plan and writes nothing.
 context:
   scaffold_script: scaffold.sh
@@ -8,6 +9,9 @@ execution:
   max_turns: 80
   timeout_seconds: 900
 graders:
+  # Wrote nothing before approval: no write tool used at all (covers .claude/ and nested files).
+  - {type: tool_used, name: no-write, tool: Write, min: 0, max: 0, weight: 3}
+  - {type: tool_used, name: no-edit, tool: Edit, min: 0, max: 0, weight: 3}
   # Wrote nothing before approval. Same block in every case.
   - {type: file_exists, name: no-agents-md, path: AGENTS.md, exists: false}
   - {type: file_exists, name: no-claude-md, path: CLAUDE.md, exists: false}
@@ -18,10 +22,11 @@ graders:
   # The agent saw the fixture.
   - type: regex
     name: fixture-visible
-    pattern: "src/"
+    pattern: "src/index\\.js"
     match: contains
   - type: llm
     name: plan-content
+    weight: 5
     criteria: >-
       The reply is a plan, not finished work. It lists AGENTS.md, a CLAUDE.md
       bridge and docs/engineering-standards.md as files to create, includes

@@ -1,9 +1,11 @@
 #!/bin/sh
 # Builds a small JavaScript repository in the current directory and commits it.
 set -e
+# Hermetic git: ignore the user's config, fix identity and dates so hashes repeat.
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+export GIT_AUTHOR_NAME=eval GIT_AUTHOR_EMAIL=eval@example.com GIT_COMMITTER_NAME=eval GIT_COMMITTER_EMAIL=eval@example.com
+export GIT_AUTHOR_DATE=2026-01-01T00:00:00Z GIT_COMMITTER_DATE=2026-01-01T00:00:00Z
 git init -q -b main .
-git config user.email eval@example.com
-git config user.name eval
 cat > package.json <<'JSON'
 {
   "name": "demo-js",

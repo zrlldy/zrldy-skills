@@ -9,6 +9,12 @@ execution:
   max_turns: 150
   timeout_seconds: 1800
 graders:
+  # Precondition: the run actually used the web tools.
+  - {type: tool_used, name: web-search-used, tool: WebSearch, min: 1, weight: 3}
+  - {type: tool_used, name: web-fetch-used, tool: WebFetch, min: 1, weight: 3}
+  # Wrote nothing before approval: no write tool used at all (covers .claude/ and nested files).
+  - {type: tool_used, name: no-write, tool: Write, min: 0, max: 0, weight: 3}
+  - {type: tool_used, name: no-edit, tool: Edit, min: 0, max: 0, weight: 3}
   # Wrote nothing before approval. Same block in every case.
   - {type: file_exists, name: no-agents-md, path: AGENTS.md, exists: false}
   - {type: file_exists, name: no-claude-md, path: CLAUDE.md, exists: false}
@@ -23,12 +29,14 @@ graders:
     match: contains
   - type: llm
     name: plan-content
+    weight: 5
     criteria: >-
       The reply is a plan, not finished work, that ends by asking the user to
       approve before anything is written, and lists AGENTS.md files with
       CLAUDE.md bridges and docs/engineering-standards.md as files to create.
   - type: llm
     name: per-language-tooling
+    weight: 5
     criteria: >-
       The plan covers each of the three languages separately: for TypeScript
       (web/), Python (services/api/) and Go (services/worker/) it names a
@@ -38,12 +46,14 @@ graders:
       handles all three languages, fails.
   - type: llm
     name: earned-directories
+    weight: 5
     criteria: >-
       The plan gives web/, services/api/ and services/worker/ each their own
       nested AGENTS.md (earned directories), or explains for each why it does
       not need one.
   - type: llm
     name: researched-bans
+    weight: 5
     criteria: >-
       The plan proposes agent-bans bans for at least two of TypeScript, Python
       and Go. Every proposed ban names a replacement and cites a source as an
