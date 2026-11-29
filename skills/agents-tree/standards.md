@@ -1,6 +1,6 @@
 # Engineering standards
 
-How to discover, decide and write the **standards** of a target repository: how its code should be written. A standard is a **rule** (mandatory) or a **guideline** (advisory). The two rules in [SKILL.md](SKILL.md) still apply.
+How to discover, decide and write the **standards** of a target repository: how its code should be written. A standard is a **rule** (mandatory) or a **guideline** (advisory). The two constraints in [SKILL.md](SKILL.md) still apply.
 
 ## Discover
 
@@ -13,7 +13,7 @@ Establish, with file paths as evidence:
 - testing practice: tools, layout, naming and what gets tested
 - stated preferences: instruction files, contributing and style docs, decision records, review templates
 
-A **user preference** is something the user says during this run or an instruction committed in the target repository. Personal files such as `~/.claude/CLAUDE.md`, `CLAUDE.local.md` and other untracked instructions belong to one developer, so their content stays out of the target repository.
+A **user preference** is something the user says during this run or an instruction committed in the target repository (a source comment is code, not an instruction). Personal files such as `~/.claude/CLAUDE.md`, `CLAUDE.local.md` and other untracked instructions belong to one developer, so their content stays out of the target repository.
 
 Existing code shows what is done, which is not always what should be done.
 
@@ -39,12 +39,12 @@ Give every standard a status and one **source label**:
 | user preference | Said in this run, or a committed instruction | Rule, or guideline if worded as advice |
 | repository convention | Code, tests or config | Rule if CI or a linter enforces it, otherwise guideline |
 | baseline | [baseline.md](baseline.md) | As marked there |
-| framework recommendation | Official docs, with URL | Guideline |
+| framework guidance | Official docs, with URL | Guideline |
 | general practice | Reputable source, with URL | Guideline |
 
 The user can change any status when approving the plan.
 
-When sources disagree, the higher one wins: user preference, repository convention, baseline, framework recommendation, general practice. Show each conflict in the plan, including documentation that contradicts the code. Where the winner harms security, correctness or maintainability, state the trade-off and let the user decide. An accepted override goes under Deviations with its reason.
+When sources disagree, the higher one wins: user preference, repository convention, baseline, framework guidance, general practice. Show each conflict in the plan, including documentation that contradicts the code. Where the winner harms security, correctness or maintainability, state the trade-off and let the user decide. An accepted override goes under Deviations with its reason.
 
 A proposed standard stays a **recommendation** until the user approves it. Problematic conventions and existing code that breaks a rule become recommendations too.
 
@@ -75,7 +75,7 @@ Each standard is a Rule (mandatory) or a Guideline (advisory), with its source i
 
 - Format: `- Rule [source label]: <statement>`, plus the URL for researched standards.
 - Cover only what the repository has. Naming candidates: variables, constants, functions, classes, interfaces, types, enums, database tables and columns, API endpoints, services, repositories, actions, components, files, directories and tests.
-- Keep a pattern-selection line only for a pattern the repository uses or is likely to need.
+- Outside the baseline, keep a pattern-selection line only for a pattern the repository uses or is likely to need.
 - Where an existing standards doc covers a topic, link to it and add only what is missing. Where a linter or formatter enforces a standard, point to its config.
 - List every baseline standard that the user drops or changes, or the repository overrides, under Deviations, so a refresh leaves it that way. Record "user choice" if no reason is given. A reworded standard is labelled user preference; a status-only change keeps baseline.
 - Standards that apply to one module go in that directory's `AGENTS.md`, in the same format.

@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # agents-tree
 
-Build a **doc tree** in the target repository: `AGENTS.md` files that let a coding agent navigate, follow the architecture and debug without rediscovering the project, and **engineering standards** that tell it how to write code there.
+Build a **doc tree** in the target repository: `AGENTS.md` files that let a coding agent navigate, follow the architecture and debug without rediscovering the repository, and **engineering standards** that tell it how to write code there.
 
-Two rules hold in every step:
+Two constraints hold in every step:
 
 - **Documentation only.** Write `AGENTS.md`, `CLAUDE.md` bridges, `docs/engineering-standards.md` and `docs/architecture-recommendations.md`. Every other file, source comments included, stays untouched; source moves and renames become recommendations.
 - **Evidence or approval.** Descriptions state what the repository does today, as shown by code, tests, config or git history. What code *should* do is a **standard** once the user approves it, written only in the standards file, the root principles block and the Standards section of a nested file. Until then it is a **recommendation**.
@@ -21,7 +21,7 @@ Read the root `AGENTS.md`. If it contains an `<!-- agents-tree: reviewed <hash> 
 
 Read [standards.md](standards.md). Read the manifests, lockfiles, build, test, lint and format config, CI workflows, entry points, existing agent and human docs (`AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`, README, `docs/`), the directory tree and recent git history. Skip dependencies, build output, vendored and generated code. If you can dispatch subagents and the repository is large, give each one a subtree, split between the step 1 agents in standards.md; otherwise go subtree by subtree.
 
-Done when you can name the stack with versions, every command and the purpose of every source directory in scope, and every item under Discover in standards.md has evidence or is marked absent.
+Done when you can name the stack with versions (or note that none is declared), every command and the purpose of every source directory in scope, and every item under Discover in standards.md has evidence or is marked absent.
 
 ## 2. Research
 
@@ -75,12 +75,12 @@ Record the output of `git rev-parse HEAD` in the root marker. Omit the marker if
 
 - Every path and link written in the tree exists.
 - Every command is defined in a manifest, script, config or CI file.
-- Every directory with a new `AGENTS.md` has a bridge.
-- Every standard has a status and source label, and the researched ones a URL.
-- The root principles block, the standards file and nested standards agree, and each standard appears in full once.
+- Every `AGENTS.md` in the doc tree has a bridge.
+- Every standard has a status and source label, and every researched standard or recommendation a URL.
+- The root principles block, the standards file and nested standards agree, and each standard appears in full once (the root block only summarises).
 - Nothing written comes from a developer's personal instruction files.
-- `git status` shows changes only to the files in the approved plan (plus any that were already changed before you started).
+- `git status` shows changes only to the files in the approved plan (plus any that were already changed before you started). Without git, check that every file you wrote is in that plan.
 
-Run tests, builds or other project commands only if the user approves each one. Report which commands were run and which were only found defined.
+Run tests, builds or other repository commands only if the user approves each one. Report which commands were run and which were only found defined.
 
 Done when every check passes. Finish by listing the files written, unresolved conflicts and anything unverified.

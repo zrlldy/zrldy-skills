@@ -49,7 +49,7 @@ Mandatory. Read [docs/engineering-standards.md](docs/engineering-standards.md) b
 
 A nested file adds to its parents; state each fact and standard in one file only.
 
-The root principles block is about 10 lines and matches the approved standards: drop or reword a line the user dropped or changed. Omit the block if there is no standards file.
+The root principles block summarises approved rules in about 10 lines; their status and source labels stay in the standards file. Drop or reword a line whose standard was dropped, changed or made a guideline. Omit the block if there is no standards file.
 
 ## `docs/architecture-recommendations.md`
 
@@ -60,7 +60,7 @@ If the file exists, merge into it. Open with the line: "Proposals only. None of 
 - Current: <what the code does, with paths>
 - Proposed: <change>
 - Why: <benefit and cost>
-- Source: <source label, plus URL if researched>
+- Source: <source label, plus URL if researched; omit if it rests only on the code under Current>
 ```
 
 Reference this file from the root `AGENTS.md` as proposals, not rules.

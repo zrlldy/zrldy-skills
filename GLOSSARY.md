@@ -17,7 +17,7 @@ A directory that gets its own `AGENTS.md` because it has conventions, boundaries
 _Avoid_: Documented folder
 
 **Bridge**:
-A `CLAUDE.md` that only imports the neighbouring `AGENTS.md`.
+A `CLAUDE.md` that imports the neighbouring `AGENTS.md`. One the skill creates holds only that import; an existing one keeps its content.
 _Avoid_: Pointer file, shim
 
 **Standard**:
