@@ -15,7 +15,20 @@ Two constraints hold in every step:
 
 ## 0. Choose the path
 
-Read the root `AGENTS.md`. If it contains an `<!-- agents-tree: reviewed <hash> -->` marker, follow [refresh.md](refresh.md). Otherwise continue below.
+Read the root `AGENTS.md`. If it contains an `<!-- agents-tree: reviewed <hash> -->` marker, follow [refresh.md](refresh.md). Otherwise continue below. Either path also runs the companion skills in step 0b.
+
+## 0b. Companion skills
+
+Every run also runs two companion skills: `agent-bans` and `security-guardrails`. Read `../agent-bans/SKILL.md` and `../security-guardrails/SKILL.md` relative to this file with Read, not the Skill tool: both set `disable-model-invocation`, which stops the Skill tool from calling them. If either file is missing, stop before step 1 and tell the user which one to install (`npx skills add zrlldy/zrldy-skills --skill <name>`, or the plugin).
+
+Run them as one job with this skill, under one approval:
+
+- **Survey and research** (their steps 1 and 2) run alongside steps 1 and 2 here. Their queries follow the public-names rule in step 2.
+- **Plan** (their step 3) joins step 5. Their "plan, then stop" wording gives way to step 5. The user approves one plan that lists every file, tool, install, command, scan and ban from all three skills, plus what leaves the machine.
+- **Write** runs after step 6, in this order: this skill's documents, then `agent-bans`' files, then `security-guardrails`' files. Write `.claude/settings.json` once, last, with both companions' rules merged in. Shared files (`AGENTS.md`, `CLAUDE.md` bridges) get one merged edit each that keeps the human text.
+- **Prove and report** (their steps 5 and 6) run after step 7, and the report covers all three skills.
+
+The "documentation only" constraint above governs the files this skill writes. Each companion's "config only" constraint governs its own files.
 
 ## 1. Survey
 
