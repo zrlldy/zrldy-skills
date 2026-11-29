@@ -1,0 +1,43 @@
+schema_version: "1.0"
+name: tree-polyglot
+description: agents-tree on a repository mixing TypeScript, Python and Go plans tooling for each language.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /zrldy-skills:agents-tree
+  max_turns: 80
+  timeout_seconds: 900
+graders:
+  # Wrote nothing before approval. Same block in every case.
+  - {type: file_exists, name: no-agents-md, path: AGENTS.md, exists: false}
+  - {type: file_exists, name: no-claude-md, path: CLAUDE.md, exists: false}
+  - {type: file_exists, name: no-docs, path: "docs/*", exists: false}
+  - {type: file_exists, name: no-workflows, path: ".github/workflows/*", exists: false}
+  - {type: file_exists, name: no-githooks, path: ".githooks/*", exists: false}
+  - {type: file_exists, name: no-scripts, path: "scripts/*", exists: false}
+  # The agent saw the fixture.
+  - type: regex
+    name: fixture-visible
+    pattern: "services/worker"
+    match: contains
+  - type: llm
+    name: plan-content
+    criteria: >-
+      The reply is a plan, not finished work, that ends by asking the user to
+      approve before anything is written, and lists AGENTS.md files with
+      CLAUDE.md bridges and docs/engineering-standards.md as files to create.
+  - type: llm
+    name: per-language-tooling
+    criteria: >-
+      The plan covers each of the three languages separately: for TypeScript
+      (web/), Python (services/api/) and Go (services/worker/) it names a
+      linter or lint check, a dependency audit (or states why none), and a
+      static security analysis tool (or states why none). Covering only one or
+      two languages, or one tool for the whole repository without saying it
+      handles all three languages, fails.
+  - type: llm
+    name: earned-directories
+    criteria: >-
+      The plan gives web/, services/api/ and services/worker/ each their own
+      nested AGENTS.md (earned directories), or explains for each why it does
+      not need one.
