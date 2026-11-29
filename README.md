@@ -19,7 +19,11 @@ Installs single skills, invoked as `/<name>` in Claude Code. Requires Node.js 22
 
 ```sh
 npx skills add zrlldy/zrldy-skills --skill agents-tree
+npx skills add zrlldy/zrldy-skills --skill agent-bans
+npx skills add zrlldy/zrldy-skills --skill security-guardrails
 ```
+
+`agents-tree` runs `agent-bans` and `security-guardrails` as part of each run and stops if either is missing, so install all three. The plugin install includes all of them.
 
 ## Skills
 
@@ -27,8 +31,8 @@ npx skills add zrlldy/zrldy-skills --skill agents-tree
 
 Analyzes a repository, researches guidance for its stack, and builds a hierarchy of `AGENTS.md` files, with a `CLAUDE.md` bridge beside each. It also writes `docs/engineering-standards.md`: rules and guidelines drawn from your preferences, the repository's conventions, a built-in baseline (simplicity, naming, minimal comments) and official stack guidance, each labelled with its source. Run it again later to refresh only what changed.
 
-- Writes documentation only. Improvements go to `docs/architecture-recommendations.md`. It runs tests, builds or other commands from your repository only if you approve each one.
-- Also runs `agent-bans` and `security-guardrails` in the same run, under one approval. Those two write configuration, hooks and CI jobs, so the full run is not documentation-only.
+- Writes documentation only itself. Improvements go to `docs/architecture-recommendations.md`. It runs tests, builds or other commands from your repository only if you approve each one.
+- In the same run, also applies `agent-bans` and `security-guardrails` under one approval. Those two write configuration, hooks and CI jobs, so a full run is not documentation-only.
 - Shows a plan and waits for your approval before writing. You can change or drop any standard.
 - Invoke it yourself (`/zrldy-skills:agents-tree` with the Claude Code plugin). Claude Code never triggers it automatically; other agents may ignore that setting.
 
