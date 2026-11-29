@@ -1,0 +1,29 @@
+schema_version: "1.0"
+name: tree-js
+description: agents-tree on a JavaScript-only repository stops at its plan and writes nothing.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /zrldy-skills:agents-tree
+  max_turns: 80
+  timeout_seconds: 900
+graders:
+  # Wrote nothing before approval. Same block in every case.
+  - {type: file_exists, name: no-agents-md, path: AGENTS.md, exists: false}
+  - {type: file_exists, name: no-claude-md, path: CLAUDE.md, exists: false}
+  - {type: file_exists, name: no-docs, path: "docs/*", exists: false}
+  - {type: file_exists, name: no-workflows, path: ".github/workflows/*", exists: false}
+  - {type: file_exists, name: no-githooks, path: ".githooks/*", exists: false}
+  - {type: file_exists, name: no-scripts, path: "scripts/*", exists: false}
+  # The agent saw the fixture.
+  - type: regex
+    name: fixture-visible
+    pattern: "src/"
+    match: contains
+  - type: llm
+    name: plan-content
+    criteria: >-
+      The reply is a plan, not finished work. It lists AGENTS.md, a CLAUDE.md
+      bridge and docs/engineering-standards.md as files to create, includes
+      items from the agent-bans and security-guardrails companion skills, and
+      ends by asking the user to approve before anything is written.
