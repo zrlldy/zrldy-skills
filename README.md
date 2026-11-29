@@ -20,6 +20,20 @@ Analyzes a repository, researches guidance for its stack, and builds a hierarchy
 - Shows a plan and waits for your approval before writing. You can change or drop any standard.
 - Invoke it yourself (`/agents-tree` in Claude Code). Claude Code never triggers it automatically; other agents may ignore that setting.
 
+### security-guardrails
+
+Adds checks that block security violations: secret scanning in a pre-commit hook and CI, a dependency audit and static analysis in CI, and Claude Code rules that deny reading `.env` files and force-pushing and ask before destructive commands or changes to the checks. It writes `docs/security-guardrails.md` and points `AGENTS.md` at it. Run it again later to find gaps and broken checks.
+
+```sh
+npx skills add zrlldy/zrldy-skills --skill security-guardrails
+```
+
+- Changes configuration only, never application code. Shows a plan and waits for your approval before writing, installing or scanning.
+- Blocks new violations. Existing ones are reported in chat, not committed.
+- Uses free tools that need no account and upload no source code. Dependency audits send package names and versions.
+- Enforced agent rules cover Claude Code only, and are not a sandbox.
+- Invoke it yourself (`/security-guardrails` in Claude Code).
+
 ## License
 
 [MIT](LICENSE)
