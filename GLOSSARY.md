@@ -49,5 +49,13 @@ A check that blocks a security violation, either in code entering a target repos
 _Avoid_: Control, safeguard
 
 **Existing finding**:
-A security violation already present in a target repository or its history when a guardrail is introduced. It is reported rather than blocked.
+A security violation or banned construct already present in a target repository or its history when the guardrail or ban against it is introduced. It is reported rather than blocked.
 _Avoid_: Legacy issue, security debt
+
+**Ban**:
+A rule that forbids a code construct coding agents often misuse in a target repository's stack, or a crossing of a boundary the user names, backed by a cited source or user preference, naming its replacement and enforced by a check.
+_Avoid_: Guardrail, anti-pattern, lint rule
+
+**Sanctioned exception**:
+A named place in a target repository where a banned construct is allowed.
+_Avoid_: Allowlist, escape hatch

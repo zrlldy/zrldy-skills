@@ -45,6 +45,20 @@ npx skills add zrlldy/zrldy-skills --skill security-guardrails
 - Enforced agent rules cover Claude Code only, and are not a sandbox.
 - Invoke it yourself (`/zrldy-skills:security-guardrails` with the Claude Code plugin).
 
+### agent-bans
+
+Bans code constructs that coding agents often misuse in your stack. It searches the web for your languages and frameworks, and proposes a ban only with a cited source, a replacement and a check a tool can run. Approved bans become lint rules run in CI, an existing pre-commit hook and a Claude Code edit hook, recorded in `docs/agent-bans.md` with a pointer in `AGENTS.md`. Run it again later to find new bans, broken checks and stale ones.
+
+```sh
+npx skills add zrlldy/zrldy-skills --skill agent-bans
+```
+
+- Changes configuration only, never application code. Shows a plan with at most 10 bans and waits for your approval before writing, installing or linting.
+- Blocks new use. Existing uses are reported in chat.
+- Searches send only public technology names and versions. Without web access it proposes no new bans.
+- The edit hook and ask rules cover Claude Code only, and are not a sandbox.
+- Invoke it yourself (`/zrldy-skills:agent-bans` with the Claude Code plugin).
+
 ## License
 
 [MIT](LICENSE)
