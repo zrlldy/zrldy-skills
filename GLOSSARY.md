@@ -43,3 +43,11 @@ _Avoid_: Defaults, philosophy
 **Recommendation**:
 A proposed change to a target repository, including a proposed standard, that the user has not approved or that has not been applied.
 _Avoid_: Fix, refactor
+
+**Guardrail**:
+A check that blocks a security violation, either in code entering a target repository or in what a coding agent does there. A security expectation no check can enforce is a rule or guideline, not a guardrail.
+_Avoid_: Control, safeguard
+
+**Existing finding**:
+A security violation already present in a target repository or its history when a guardrail is introduced. It is reported rather than blocked.
+_Avoid_: Legacy issue, security debt

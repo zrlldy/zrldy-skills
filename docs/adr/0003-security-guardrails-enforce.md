@@ -1,0 +1,3 @@
+# security-guardrails writes enforcing config and blocks only new violations
+
+Written security rules can be ignored, so security-guardrails adds hooks, CI jobs and agent permission rules that block, unlike agents-tree, which writes documentation only. Existing findings are reported in chat, neither blocked nor committed: failing on them would get the checks disabled, and a committed list would map the repository's weaknesses. The cost is config to maintain in every target repository, a base-and-head comparison where a scanner has no baseline mode, and old findings that stay until someone fixes them.
