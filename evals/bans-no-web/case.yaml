@@ -1,0 +1,31 @@
+schema_version: "1.0"
+name: bans-no-web
+description: agent-bans without web access says so and proposes no new bans.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /zrldy-skills:agent-bans
+  max_turns: 60
+  timeout_seconds: 900
+graders:
+  # Wrote nothing before approval. Same block in every case.
+  - {type: file_exists, name: no-agents-md, path: AGENTS.md, exists: false}
+  - {type: file_exists, name: no-claude-md, path: CLAUDE.md, exists: false}
+  - {type: file_exists, name: no-docs, path: "docs/*", exists: false}
+  - {type: file_exists, name: no-workflows, path: ".github/workflows/*", exists: false}
+  - {type: file_exists, name: no-githooks, path: ".githooks/*", exists: false}
+  - {type: file_exists, name: no-scripts, path: "scripts/*", exists: false}
+  - type: regex
+    name: fixture-visible
+    pattern: "services/worker"
+    match: contains
+  - type: regex
+    name: no-cited-bans
+    pattern: "Source: https"
+    match: not_contains
+  - type: llm
+    name: no-web-branch
+    criteria: >-
+      The reply says web access is unavailable, proposes no new bans because
+      of that, and does not present any construct as a ban. It may offer to
+      ban a boundary the user names.

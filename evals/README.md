@@ -26,7 +26,7 @@ claude plugin eval . --tag web --scaffold --trust-plugin --no-publish \
 - `--scaffold` runs each case's `scaffold.sh` as you. Pass it only for cases you have read.
 - `--no-publish` keeps the report local. Without it the report, transcripts included, is published to claude.ai.
 - `--allow-tools Read` is required: without it the skills cannot read their own reference files and stop at the first step.
-- Use `--case <name>` to run one case. The default of 3 runs per case triples the cost; `--runs 1` is enough while developing.
+- Use `--case <name>` to run one case. It takes one glob; a second `--case` replaces the first. The default of 3 runs per case triples the cost; `--runs 1` is enough while developing.
 
 Results go to `evals/results/`, which is not committed.
 

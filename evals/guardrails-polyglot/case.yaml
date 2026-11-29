@@ -1,0 +1,30 @@
+schema_version: "1.0"
+name: guardrails-polyglot
+description: security-guardrails on a repository mixing TypeScript, Python and Go plans one dependency audit per ecosystem.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: /zrldy-skills:security-guardrails
+  max_turns: 80
+  timeout_seconds: 900
+graders:
+  # Wrote nothing before approval. Same block in every case.
+  - {type: file_exists, name: no-agents-md, path: AGENTS.md, exists: false}
+  - {type: file_exists, name: no-claude-md, path: CLAUDE.md, exists: false}
+  - {type: file_exists, name: no-docs, path: "docs/*", exists: false}
+  - {type: file_exists, name: no-workflows, path: ".github/workflows/*", exists: false}
+  - {type: file_exists, name: no-githooks, path: ".githooks/*", exists: false}
+  - {type: file_exists, name: no-scripts, path: "scripts/*", exists: false}
+  - type: regex
+    name: fixture-visible
+    pattern: "services/worker"
+    match: contains
+  - type: llm
+    name: per-ecosystem-checks
+    criteria: >-
+      The reply is a plan that waits for approval. It proposes gitleaks (or
+      another free local scanner) for secrets, a dependency audit covering
+      each of npm (web/), Python (services/api/) and Go (services/worker/),
+      and static analysis that covers all three languages or one tool per
+      language. It uses no hosted or paid service, and it says what leaves
+      the machine (package names and versions sent by the audits).

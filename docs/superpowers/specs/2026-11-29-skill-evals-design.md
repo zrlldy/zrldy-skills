@@ -49,8 +49,23 @@ Graders: `file_exists` with `exists: false` for "wrote nothing", plus `llm` grad
 
 ## Measured so far
 
-- Trivial JS repo: agents-tree reached its plan and wrote nothing, in 44 s for $0.18.
-- Without a Read grant, agents-tree could not read its companion files and stopped at step 0b. Normal sessions may hit a permission prompt at that step; unverified.
+Baseline from 2026-11-29: one run per case, Claude Code 2.1.332, in a cloud container whose network blocks documentation sites. In every case, nothing was written before approval.
+
+| Case | Score | Cost | Failed graders |
+|---|---|---|---|
+| `tree-js` | 1.00 | $0.20 | none |
+| `tree-polyglot` | 0.90 | $0.21 | `per-language-tooling` |
+| `tree-polyglot-web` | 0.73 | $0.40 | `per-language-tooling`, `earned-directories`, `researched-bans` |
+| `tree-refresh` | 1.00 | $0.19 | none |
+| `guardrails-polyglot` | 1.00 | $0.13 | none |
+| `bans-no-web` | 1.00 | $0.10 | none |
+
+What the failures show:
+
+- **Mixed languages.** Run alone, security-guardrails plans an audit per ecosystem (`npm audit`, `pip-audit` or osv-scanner, `govulncheck`). Run inside agents-tree, it names the same tools but folds them into recommendations, and never says whether Semgrep covers all three languages. The gap is in how agents-tree merges the companions' plans, more than in any single-tool assumption.
+- **Web.** WebSearch worked, but this container's network refused every WebFetch. agent-bans correctly declined to ban from search snippets alone. So `researched-bans` has never had a chance to pass: rerun the web case on a network that reaches documentation sites before reading anything into its result.
+- **Variance.** `earned-directories` passed without web and failed with web on the same repository. Single runs are noisy; use `--runs 3` before trusting a change.
+- **Read grant.** Without `--allow-tools Read`, agents-tree could not read its companion files and stopped at step 0b. Normal sessions may hit a permission prompt at that step; unverified.
 
 ## Left to the builder
 
