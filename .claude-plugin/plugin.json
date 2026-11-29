@@ -1,0 +1,10 @@
+{
+  "name": "zrldy-skills",
+  "description": "Agent skills by zrldy.",
+  "author": {
+    "name": "zrldy",
+    "url": "https://github.com/zrlldy"
+  },
+  "repository": "https://github.com/zrlldy/zrldy-skills",
+  "license": "MIT"
+}

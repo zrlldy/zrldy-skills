@@ -4,7 +4,18 @@ Agent skills by zrldy.
 
 ## Install
 
-Requires Node.js 22.20 or later.
+### Claude Code plugin
+
+Installs every skill, invoked as `/zrldy-skills:<name>`. Run inside Claude Code:
+
+```
+/plugin marketplace add zrlldy/zrldy-skills
+/plugin install zrldy-skills@zrldy-skills
+```
+
+### Skills CLI
+
+Installs single skills, invoked as `/<name>` in Claude Code. Requires Node.js 22.20 or later.
 
 ```sh
 npx skills add zrlldy/zrldy-skills --skill agents-tree
@@ -18,7 +29,7 @@ Analyzes a repository, researches guidance for its stack, and builds a hierarchy
 
 - Writes documentation only. Improvements go to `docs/architecture-recommendations.md`. It runs tests, builds or other commands from your repository only if you approve each one.
 - Shows a plan and waits for your approval before writing. You can change or drop any standard.
-- Invoke it yourself (`/agents-tree` in Claude Code). Claude Code never triggers it automatically; other agents may ignore that setting.
+- Invoke it yourself (`/zrldy-skills:agents-tree` with the Claude Code plugin). Claude Code never triggers it automatically; other agents may ignore that setting.
 
 ### security-guardrails
 
@@ -32,7 +43,7 @@ npx skills add zrlldy/zrldy-skills --skill security-guardrails
 - Blocks new violations. Existing ones are reported in chat, not committed.
 - Uses free tools that need no account and upload no source code. Dependency audits send package names and versions.
 - Enforced agent rules cover Claude Code only, and are not a sandbox.
-- Invoke it yourself (`/security-guardrails` in Claude Code).
+- Invoke it yourself (`/zrldy-skills:security-guardrails` with the Claude Code plugin).
 
 ## License
 

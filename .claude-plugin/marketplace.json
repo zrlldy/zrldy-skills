@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "zrldy-skills",
+  "description": "Agent skills by zrldy.",
+  "owner": {
+    "name": "zrldy",
+    "url": "https://github.com/zrlldy"
+  },
+  "plugins": [
+    {
+      "name": "zrldy-skills",
+      "source": "./",
+      "description": "Agent skills by zrldy."
+    }
+  ]
+}
