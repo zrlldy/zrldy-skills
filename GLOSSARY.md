@@ -20,6 +20,26 @@ _Avoid_: Documented folder
 A `CLAUDE.md` that only imports the neighbouring `AGENTS.md`.
 _Avoid_: Pointer file, shim
 
+**Standard**:
+A statement of how code in a target repository should be written, as opposed to how it is written today. Every standard is either a rule or a guideline.
+_Avoid_: Best practice, policy
+
+**Rule**:
+A standard that is mandatory.
+_Avoid_: Requirement, mandate
+
+**Guideline**:
+A standard that is advisory and can be set aside with a reason.
+_Avoid_: Recommendation, suggestion
+
+**Source label**:
+The recorded origin of a standard.
+_Avoid_: Provenance, category
+
+**Baseline**:
+The standards the skill brings to every target repository, which that repository's explicit preferences override.
+_Avoid_: Defaults, philosophy
+
 **Recommendation**:
-A proposed change to a target repository's organization or architecture that has not been applied.
+A proposed change to a target repository, including a proposed standard, that the user has not approved or that has not been applied.
 _Avoid_: Fix, refactor

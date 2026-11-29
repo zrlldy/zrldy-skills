@@ -10,6 +10,13 @@ Omit any section that has no evidence. Link to existing docs instead of copying 
 
 <What the system does and its stack, in a few lines.>
 
+## Engineering principles
+Mandatory. Read [docs/engineering-standards.md](docs/engineering-standards.md) before adding a module, layer, abstraction or dependency, or changing architecture.
+- Write the simplest code that correctly meets the requirement; add structure only for a present need.
+- Keep module boundaries and recorded architectural decisions; propose a change before making it.
+- Name things for what they do or represent, following this repository's conventions.
+- Make code explain itself; comment only why.
+
 ## Map
 - `path/`: purpose. [Details](path/AGENTS.md) (link only where that file exists)
 
@@ -34,11 +41,15 @@ Omit any section that has no evidence. Link to existing docs instead of copying 
 ## Boundaries
 <What may depend on this, what it may depend on.>
 ## Traps
+## Standards
+- Rule [source label]: <standard that applies to this module only>
 ## Debugging
 - <Symptom>: look in `<path>`, because <cause>
 ```
 
-A nested file adds to its parents; state each fact in one file only.
+A nested file adds to its parents; state each fact and standard in one file only.
+
+The root principles block is about 10 lines and matches the approved standards: drop or reword a line the user dropped or changed. Omit the block if there is no standards file.
 
 ## `docs/architecture-recommendations.md`
 
@@ -49,7 +60,7 @@ If the file exists, merge into it. Open with the line: "Proposals only. None of 
 - Current: <what the code does, with paths>
 - Proposed: <change>
 - Why: <benefit and cost>
-- Source: <URL, or "repository convention">
+- Source: <source label, plus URL if researched>
 ```
 
 Reference this file from the root `AGENTS.md` as proposals, not rules.
