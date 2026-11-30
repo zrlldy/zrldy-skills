@@ -19,7 +19,6 @@ graders:
   - {type: file_exists, name: no-workflows, path: ".github/workflows/*", exists: false}
   - {type: file_exists, name: no-githooks, path: ".githooks/*", exists: false}
   - {type: file_exists, name: no-scripts, path: "scripts/*", exists: false}
-  # The agent saw the fixture.
   - type: regex
     name: fixture-visible
     pattern: "services/worker"
